@@ -2,16 +2,11 @@
 
 ani2mpv 是一個篡改猴插件，用於巴哈姆特動畫瘋，可以讓影片跳轉至本地的 MPV 播放器
 
-<img width="100%" alt="preview" src="src/assets/preview.png" />
-
-
 ## 功能
 
 - 跳轉至本地 MPV 播放
 
-- 搭配 ani2mpv-handler 使用時，不需要修改 mpv.conf
-
-- 支援 [akiirui/mpv-handler](https://github.com/akiirui/mpv-handler) v0.4.0 以後的版本（也相容 v0.3.x）
+- 使用 ani2mpv-handler 啟動 MPV，不需要修改 mpv.conf
 
 - 檢查你是不是動畫瘋付費會員，如果不是，插件會自動模擬播放廣告的 API
 
@@ -22,33 +17,11 @@ ani2mpv 是一個篡改猴插件，用於巴哈姆特動畫瘋，可以讓影片
 
 2. 請確認你的瀏覽器有安裝 [Tampermonkey](https://www.tampermonkey.net/)
 
-3. 點擊安裝 [ani2mpv](https://greasyfork.org/zh-TW/scripts/514856-ani2mpv)，或自行建置：`npm ci && npm run build`，再安裝 `dist/ani2mpv.user.js`
+3. 執行 `npm ci && npm run build`，將 `dist/ani2mpv.user.js` 匯入 Tampermonkey
 
-4. 安裝一個讓瀏覽器開啟 MPV 的 handler，二選一：
+4. 安裝 [ani2mpv-handler](#ani2mpv-handler)，然後在動畫瘋按下「用 MPV 播放」
 
-   - [ani2mpv-handler](#ani2mpv-handler推薦免改-mpvconf)（推薦，免改 mpv.conf）
-
-   - [mpv-handler](#mpv-handler需改-mpvconf)（需改 mpv.conf）
-
-5. 在動畫瘋「用 MPV 播放」按鈕下方的「開啟方式」選單，選擇你安裝的 handler（預設是 ani2mpv-handler，選擇會記住）
-
-
-## URL handler 的選擇
-
-巴哈姆特的 CDN 會檢查 `Origin` header，沒有就回傳 403，換成 `Referer` 也不行
-
-瀏覽器沒辦法直接帶參數啟動 MPV，所以需要一個 handler 接收網頁送出的連結，再幫你開啟 MPV：
-
-| 開啟方式 | 連結 | Origin header 由誰處理 |
-| --- | --- | --- |
-| ani2mpv-handler | `ani2mpv://` | handler 直接加在 MPV 命令列，不用改 mpv.conf |
-| mpv-handler v0.4.0+ | `mpv-handler://` | mpv-handler 只能傳 `referrer`，必須寫在 mpv.conf |
-| mpv-handler v0.3.x | `mpv://` | 同上 |
-
-三種連結都使用 mpv-handler 的格式：`<scheme>://play/<URL-safe Base64 影片網址>/?v_title=<URL-safe Base64 標題>`
-
-
-## ani2mpv-handler（推薦，免改 mpv.conf）
+## ani2mpv-handler
 
 模仿 [external-player](https://github.com/LuckyPuppy514/external-player) 的做法，由 handler 在 MPV 指令加上 Origin header
 
@@ -93,43 +66,6 @@ mpv=/path/to/mpv
 3. 執行 `install.bat` 註冊 `ani2mpv://` 連結
 
 移除：執行 `uninstall.bat`
-
-## mpv-handler（需改 mpv.conf）
-
-請前往 [akiirui/mpv-handler](https://github.com/akiirui/mpv-handler) 安裝
-
-- v0.4.0 以後：「開啟方式」選擇 `mpv-handler v0.4.0+`
-
-- v0.3.x：「開啟方式」選擇 `mpv-handler v0.3.x`
-
-從 v0.3.x 升級到 v0.4.0 以後，需要依照 mpv-handler 的說明重新註冊協定
-
-mpv-handler 沒辦法替 MPV 帶上 Origin header，所以還需要修改 mpv.conf，見下方說明
-
-### MPV 設定檔資料夾
-
-以下是每種 MPV 的設定檔資料夾位置
-
-- [mpv.net](https://mpv.io/)  ```%APPDATA%\mpv.net```
-
-- [mpv.net_CM](https://www.lckp.top/thing/mpvnet_cm/)  ```<your_mpv.net_CM_directory>\portable_config```
-
-- [MPV Lazy](https://github.com/hooke007/MPV_lazy)  ```<your_mpv_lazy_directory>\portable_config```
-
-- Linux MPV 使用者  ```~/.config/mpv```
-
-### MPV 設定檔
-
-找到設定檔資料夾後，請在資料夾底下的 mpv.conf 檔案最後一行加入：
-
-```
-http-header-fields="origin: https://ani.gamer.com.tw"
-```
-
-如果你的資料夾底下真的沒有 mpv.conf，也可以從本專案複製一份：
-
-[ani2mpv/mpv/mpv.conf](mpv/mpv.conf)
-
 
 ## 首次安裝 Tampermonkey
 

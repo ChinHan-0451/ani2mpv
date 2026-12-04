@@ -2,7 +2,6 @@ import React from "react";
 
 import MpvButton from "./MpvButton";
 import MessageBox from "./MessageBox";
-import LauncherSelect from "./LauncherSelect";
 
 export default function Page({ onClick, text, notice }) {
     return (
@@ -13,7 +12,6 @@ export default function Page({ onClick, text, notice }) {
             ) : (
                 <MessageBox text={text} />
             )}
-            <LauncherSelect />
         </>
     );
 }
